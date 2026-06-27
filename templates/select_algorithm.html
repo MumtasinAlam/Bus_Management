@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Terminal Dispatch Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-8 flex flex-col justify-center items-center">
+        <div class="max-w-4xl w-full space-y-8">
+<div class="text-center">
+                <h2 class="text-3xl font-black text-white mb-2">Choose Terminal Dispatch Policy</h2>
+                <p class="text-sm text-slate-400">Select an allocation model to optimize bus departure efficiencies at the terminal bay.</p>
+            </div>
+<div class="bg-gradient-to-r from-slate-800 via-indigo-950/30 to-slate-800 p-6 rounded-2xl border border-indigo-500/30 shadow-xl">
+    <div class="flex items-center gap-3 mb-3">
+        <span class="text-2xl">🧠</span>
+        <div>
+            <h3 class="text-lg font-bold text-white">Smart Fleet Recommendation Engine</h3>
+            <p class="text-xs text-slate-400">Live system pre-simulation results across alternative paradigms</p>
+        </div>
+    </div>
+    
+    {% if recommendation.comparisons %}
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 my-4">
+        {% for key, metric in recommendation.comparisons.items() %}
+        <div class="bg-slate-900/60 p-3 rounded-xl border {% if recommendation.best == key %}border-{{ metric.color }}-500 bg-slate-900 ring-1 ring-{{ metric.color }}-500/30{% else %}border-slate-700/40{% endif %} transition text-center">
+            <p class="text-[10px] uppercase font-bold tracking-wider text-slate-400">{{ metric.name }}</p>
+            <p class="text-xl font-black mt-1 {% if recommendation.best == key %}text-white{% else %}text-slate-300{% endif %}">
+                {{ metric.att if metric.att != 999.0 else 'N/A' }} <span class="text-[10px] font-normal text-slate-400">ATT</span>
+            </p>
+            {% if recommendation.best == key %}
+            <span class="text-[9px] bg-{{ metric.color }}-500/20 text-{{ metric.color }}-400 font-extrabold px-1.5 py-0.5 rounded uppercase tracking-widest block mt-1.5 mx-auto w-max">Winner</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/50 mt-2">
+        <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-400">Optimal Policy Match:</span>
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full uppercase tracking-wider
+                {% if recommendation.badge_color == 'purple' %} bg-purple-500/10 text-purple-400 border border-purple-500/30
+                {% elif recommendation.badge_color == 'emerald' %} bg-emerald-500/10 text-emerald-400 border border-emerald-500/30
+                {% elif recommendation.badge_color == 'pink' %} bg-pink-500/10 text-pink-400 border border-pink-500/30
+                {% elif recommendation.badge_color == 'amber' %} bg-amber-500/10 text-amber-400 border border-amber-500/30
+                {% else %} bg-blue-500/10 text-blue-400 border border-blue-500/30 {% endif %} border">
+                {{ recommendation.best|upper }} MODE
+            </span>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed font-medium">{{ recommendation.reason|safe }}</p>
+    </div>
+</div>
+       
+        <div id="results-display-wrapper" class="space-y-8 w-full">
+
+            <div class="bg-gradient-to-r from-slate-800 via-indigo-950/30 to-slate-800 p-6 rounded-2xl border border-indigo-500/30 shadow-xl">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="text-2xl">🧠</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Smart Fleet Recommendation Engine</h3>
+                        <p class="text-xs text-slate-400">Pre-simulation mathematical check based on your submitted queue profile</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-700/50 mt-2">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-400">Optimal Policy Match:</span>
+                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full uppercase tracking-wider
+                            {% if recommendation.badge_color == 'purple' %} bg-purple-500/10 text-purple-400 border border-purple-500/30
+                            {% elif recommendation.badge_color == 'emerald' %} bg-emerald-500/10 text-emerald-400 border border-emerald-500/30
+                            {% elif recommendation.badge_color == 'pink' %} bg-pink-500/10 text-pink-400 border border-pink-500/30
+                            {% else %} bg-blue-500/10 text-blue-400 border border-blue-500/30 {% endif %} border">
+                            {{ recommendation.best|upper }} MODE
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed font-medium">{{ recommendation.reason|safe }}</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="/home" class="p-6 bg-slate-800/40 rounded-2xl border border-slate-700/70 hover:border-cyan-500/50 hover:bg-slate-800/80 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-cyan-400">Manage Fleet Data</h3>
+                            <span class="text-xs bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 font-bold px-2 py-0.5 rounded-md">CRUD</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Input terminal bus details, store records safely, make live adjustments, or remove active fleet assets.</p>
+                    </div>
+                    <span class="mt-4 text-xs font-semibold text-cyan-400 group-hover:underline">Open Fleet Database &rarr;</span>
+                </a>
+
+                <a href="/dashboard/fcfs" class="p-6 bg-slate-800/40 rounded-2xl border transition group flex flex-col justify-between
+                    {% if recommendation.best == 'fcfs' %} border-blue-500 bg-slate-800/90 shadow-lg shadow-blue-950/50 ring-2 ring-blue-500/30 {% else %} border-slate-700/70 hover:border-blue-500/50 hover:bg-slate-800/80 {% endif %}">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-blue-400">FCFS Policy</h3>
+                            {% if recommendation.best == 'fcfs' %}<span class="text-xs bg-blue-500 text-white font-bold px-2 py-0.5 rounded-md">⭐ BEST</span>{% endif %}
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Dispatches buses linearly based purely on their arrival queue order at the gate. Non-preemptive system.</p>
+                    </div>
+                    <span class="mt-4 text-xs font-semibold text-blue-500 group-hover:underline">Launch Terminal Simulation &rarr;</span>
+                </a>
+
+                <a href="/dashboard/sjf" class="p-6 bg-slate-800/40 rounded-2xl border transition group flex flex-col justify-between
+                    {% if recommendation.best == 'sjf' %} border-emerald-500 bg-slate-800/90 shadow-lg shadow-emerald-950/50 ring-2 ring-emerald-500/30 {% else %} border-slate-700/70 hover:border-emerald-500/50 hover:bg-slate-800/80 {% endif %}">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-emerald-400">SJF Dispatch</h3>
+                            {% if recommendation.best == 'sjf' %}<span class="text-xs bg-emerald-500 text-white font-bold px-2 py-0.5 rounded-md">⭐ BEST</span>{% endif %}
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Prioritizes shorter boarding times to quickly clear the bays and systematically minimize average delay.</p>
+                    </div>
+                    <span class="mt-4 text-xs font-semibold text-emerald-400 group-hover:underline">Launch Terminal Simulation &rarr;</span>
+                </a>
+
+                <a href="/dashboard/srtf" class="p-6 bg-slate-800/40 rounded-2xl border transition group flex flex-col justify-between
+                    {% if recommendation.best == 'srtf' %} border-purple-500 bg-slate-800/90 shadow-lg shadow-purple-950/50 ring-2 ring-purple-500/30 {% else %} border-slate-700/70 hover:border-purple-500/50 hover:bg-slate-800/80 {% endif %}">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-purple-400">SRTF Preemptive</h3>
+                            {% if recommendation.best == 'srtf' %}<span class="text-xs bg-purple-500 text-white font-bold px-2 py-0.5 rounded-md">⭐ BEST</span>{% endif %}
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Interrupts a currently loading bus if an express bus with a shorter boarding duration enters the gate.</p>
+                    </div>
+                    <span class="mt-4 text-xs font-semibold text-purple-400 group-hover:underline">Launch Terminal Simulation &rarr;</span>
+                </a>
+
+                <a href="/dashboard/priority" class="p-6 bg-slate-800/40 rounded-2xl border transition group flex flex-col justify-between
+                    {% if recommendation.best == 'priority' %} border-amber-500 bg-slate-800/90 shadow-lg shadow-amber-950/50 ring-2 ring-amber-500/30 {% else %} border-slate-700/70 hover:border-amber-500/50 hover:bg-slate-800/80 {% endif %}">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-amber-400">Priority Scheduler</h3>
+                            {% if recommendation.best == 'priority' %}<span class="text-xs bg-amber-500 text-white font-bold px-2 py-0.5 rounded-md">⭐ BEST</span>{% endif %}
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Allows high-priority routes (VIP Shuttles, Express Liners) to skip the standard queue directly to the bay.</p>
+                    </div>
+                    <span class="mt-4 text-xs font-semibold text-amber-500 group-hover:underline">Configure VIP Parameters &rarr;</span>
+                </a>
+
+                <a href="/dashboard/rr" class="p-6 bg-slate-800/40 rounded-2xl border transition group flex flex-col justify-between
+                    {% if recommendation.best == 'rr' %} border-pink-500 bg-slate-800/90 shadow-lg shadow-pink-950/50 ring-2 ring-pink-500/30 {% else %} border-slate-700/70 hover:border-pink-500/50 hover:bg-slate-800/80 {% endif %}">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-pink-400">Round Robin</h3>
+                            {% if recommendation.best == 'rr' %}<span class="text-xs bg-pink-500 text-white font-bold px-2 py-0.5 rounded-md">⭐ BEST</span>{% endif %}
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Enforces balanced time slots (Bay Quantum Limits) per bus to ensure fair platform access and zero lane starvation.</p>
+                    </div>
+                    <span class="mt-4 text-xs font-semibold text-pink-500 group-hover:underline">Configure Bay Quantum &rarr;</span>
+                </a>
+            </div>
+           
+            <div class="text-center pt-4">
+                <a href="/reset" class="text-xs text-rose-400/70 hover:text-rose-400 underline transition">Wipe active fleet configuration and start fresh</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function switchToEditMode() {
+            window.location.href = "/dashboard/manage";
+        }
+    </script>
+</body>
+</html>
